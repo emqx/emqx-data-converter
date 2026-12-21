@@ -1,0 +1,44 @@
+{
+  "version": "4.4",
+  "rules": [],
+  "resources": [],
+  "blacklist": [],
+  "apps": [],
+  "users": [],
+  "auth_mnesia": [],
+  "acl_mnesia": [],
+  "modules": [
+    {
+      "id": "module:http_authentication",
+      "type": "http_authentication",
+      "config": {
+        "verify": false,
+        "support_placeholders_in_headers": false,
+        "super_req_params": "",
+        "super_req": "",
+        "ssl": false,
+        "req_content_type": "application/json",
+        "pool_size": 8,
+        "method": "POST",
+        "http_opts_timeout": "5s",
+        "http_opts_retry_times": 1,
+        "http_opts_connect_timeout": "5s",
+        "http_headers": {},
+        "auth_req": "http://127.0.0.1:8080/mqtt/auth",
+        "auth_req_params": "clientid=%c,username=%u,password=%P",
+        "acl_req": "http://127.0.0.1:8080/mqtt/acl",
+        "acl_req_params": "access=%A,username=%u,clientid=%c,topic=%t"
+      },
+      "enabled": true,
+      "created_at": {
+        "updated_at_ns": 1797831033767477644,
+        "created_at_ns": 1797831033767477644
+      },
+      "description": ""
+    }
+  ],
+  "schemas": [],
+  "configs": [],
+  "listeners_state": [],
+  "date": "2026-12-21 05:32:30"
+}
