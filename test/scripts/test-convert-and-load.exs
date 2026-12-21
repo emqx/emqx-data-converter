@@ -681,6 +681,39 @@ defmodule Tests do
            ] = rules_all
   end
 
+  # checks that every `key=value` pair of the HTTP request params becomes its own body field
+  @tag :authn
+  @tag :authz
+  test "http authn/authz request params" do
+    path = "test/data/http-auth-params.json"
+    {:ok, converted_path} = TH.convert!(path)
+    on_exit(fn -> File.rm(converted_path) end)
+    :ok = TH.import!(converted_path)
+
+    authn_body =
+      TH.api_req!(:get, "authentication/password_based:http")
+      |> Map.fetch!(:body)
+      |> Map.fetch!("body")
+
+    assert %{
+             "clientid" => "${clientid}",
+             "username" => "${username}",
+             "password" => "${password}"
+           } == authn_body
+
+    authz_body =
+      TH.api_req!(:get, "authorization/sources/http")
+      |> Map.fetch!(:body)
+      |> Map.fetch!("body")
+
+    assert %{
+             "access" => "${action}",
+             "username" => "${username}",
+             "clientid" => "${clientid}",
+             "topic" => "${topic}"
+           } == authz_body
+  end
+
   @tag :authn
   @tag :no_import
   test "empty `apps` key does not create table file" do

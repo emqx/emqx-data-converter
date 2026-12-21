@@ -1131,7 +1131,7 @@ convert_http_req_params(Params, ExtraPlaceholders) ->
               Acc#{K => V}
       end,
       #{},
-      string:split(convert_placeholders(Params, ExtraPlaceholders ++ ?PLACEHOLDERS), <<",">>)
+      string:split(convert_placeholders(Params, ExtraPlaceholders ++ ?PLACEHOLDERS), <<",">>, all)
      ).
 
 convert_jwt_auth(#{<<"enabled">> := IsEnabled, <<"config">> := InConf}, Opts) ->
